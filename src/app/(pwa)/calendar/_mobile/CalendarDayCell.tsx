@@ -53,17 +53,17 @@ export default function CalendarDayCell({
 			{(hasEvents || special) && (
 				<span className='absolute right-[-7px] -top-1.5 flex'>
 					{day.events.some((event) => event.date.calendar === "solar") && (
-						<span aria-hidden='true' className='text-lg leading-none'>
+						<span aria-hidden='true' className='text-base leading-none'>
 							🎉
 						</span>
 					)}
 					{day.events.some((event) => event.date.calendar !== "solar") && (
-						<span aria-hidden='true' className='text-lg leading-none'>
+						<span aria-hidden='true' className='text-base leading-none'>
 							🪷
 						</span>
 					)}
 					{special && !hasEvents && (
-						<span aria-hidden='true' className='text-lg leading-none'>
+						<span aria-hidden='true' className='text-base leading-none'>
 							{day.lunar.day === 1 ? "🌑" : "🌕"}
 						</span>
 					)}
