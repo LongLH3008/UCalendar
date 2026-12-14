@@ -32,10 +32,13 @@ export default function CalendarToday({ dateString, dialog = false }: { dateStri
 						alt=''
 						className='absolute inset-0 size-full object-cover'
 					/>
-					<div className='absolute inset-0 bg-linear-to-t from-[#102847]/95 via-[#102847]/75 to-[#102847]/40' />
+					<div className={`${styles.eventOverlay} absolute inset-0`} />
 				</>
 			)}
-			<div className={`${styles.todayContent} text-white`}>
+			<div className={`${styles.todayContent} text-gradient-foreground`}>
+				<p className='text-xs font-medium uppercase tracking-[0.18em] opacity-80'>
+					{dialog ? "" : vi ? "Hôm nay" : "Today"}
+				</p>
 				<div className={styles.todayHero}>
 					<p className='text-lg font-semibold capitalize'>
 						{new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(date)}

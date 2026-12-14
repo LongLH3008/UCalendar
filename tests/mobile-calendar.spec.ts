@@ -78,6 +78,64 @@ test("settings contains language selection and shared day card translates", asyn
 	await expect(dialog.locator("img")).toHaveAttribute("src", "/event/tet-16x9.webp");
 });
 
+test("palette picker applies all three colors live and saves language across reload and tabs", async ({ page, context }) => {
+	await page.getByRole("button", { name: "Settings", exact: true }).click();
+	const dialog = page.getByRole("dialog");
+	await expect(dialog.locator('input[type="color"]')).toHaveCount(0);
+	await dialog.getByRole("button", { name: "Primary", exact: true }).click();
+	await expect(dialog.locator(".react-colorful")).toBeVisible();
+	await dialog.locator(".react-colorful__saturation").click({ position: { x: 80, y: 50 } });
+	await dialog.getByRole("textbox", { name: "primary HEX", exact: true }).fill("#7C3AED");
+	await expect(dialog.getByRole("button", { name: "English", exact: true })).toHaveCSS("background-color", "rgb(124, 58, 237)");
+	await dialog.getByRole("button", { name: "Secondary", exact: true }).click();
+	await dialog.getByRole("textbox", { name: "secondary HEX", exact: true }).fill("#0D9488");
+	await dialog.getByRole("button", { name: "Background", exact: true }).click();
+	await dialog.getByRole("textbox", { name: "background HEX", exact: true }).fill("#101827");
+	await expect(dialog).toHaveCSS("background-color", "rgb(16, 24, 39)");
+	await dialog.getByRole("button", { name: "Tiếng Việt", exact: true }).click();
+	await expect(dialog).toContainText("Bảng màu");
+	const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("ucalendar.settings")!));
+	expect(stored).toEqual({ version: 1, locale: "vi", colors: { primary: "#7C3AED", secondary: "#0D9488", background: "#101827" } });
+	await dialog.getByRole("button", { name: "Close", exact: true }).click();
+	await page.reload();
+	await expect(page.getByRole("button", { name: "Cài đặt", exact: true })).toBeVisible();
+	await expect(page.locator("body")).toHaveCSS("background-color", "rgb(16, 24, 39)");
+	await expect(page.locator("article h5")).toHaveCSS("color", "rgb(124, 58, 237)");
+	const card = page.getByRole("region", { name: "Thông tin hôm nay", exact: true });
+	const gradient = await card.evaluate(element => getComputedStyle(element).backgroundImage);
+	await expect(page.locator('[aria-current="date"]')).toHaveCSS("background-image", gradient);
+	await expect(card.locator("time")).toHaveCSS("color", "rgb(255, 255, 255)");
+	const otherTab = await context.newPage();
+	await otherTab.goto("/");
+	await expect(otherTab.getByRole("button", { name: "Cài đặt", exact: true })).toBeVisible();
+	await page.getByRole("button", { name: "Cài đặt", exact: true }).click();
+	await dialog.getByRole("button", { name: "Background", exact: true }).click();
+	await dialog.getByRole("textbox", { name: "background HEX", exact: true }).fill("#FFF4E6");
+	await expect(otherTab.locator("body")).toHaveCSS("background-color", "rgb(255, 244, 230)");
+	await dialog.getByRole("button", { name: "Mặc định", exact: true }).click();
+	await expect(otherTab.locator("body")).toHaveCSS("background-color", "rgb(250, 250, 250)");
+	await expect(otherTab.getByRole("button", { name: "Cài đặt", exact: true })).toBeVisible();
+	await otherTab.close();
+});
+
+test("legacy locale and malformed settings recover without breaking the calendar", async ({ page }) => {
+	await page.evaluate(() => {
+		localStorage.removeItem("ucalendar.settings");
+		localStorage.setItem("ucalendar.locale", "vi");
+	});
+	await page.reload();
+	await expect(page.getByRole("button", { name: "Cài đặt", exact: true })).toBeVisible();
+	await page.evaluate(() => localStorage.setItem("ucalendar.settings", JSON.stringify({ version: 1, locale: "vi", colors: { primary: "invalid", secondary: "url(bad)", background: "#nothex" } })));
+	await page.reload();
+	await expect(page.locator("body")).toHaveCSS("background-color", "rgb(250, 250, 250)");
+	await page.getByRole("button", { name: "Cài đặt", exact: true }).click();
+	await page.getByRole("dialog").getByRole("button", { name: "Primary", exact: true }).click();
+	await expect(page.getByRole("textbox", { name: "primary HEX", exact: true })).toHaveValue("#153157");
+	await page.evaluate(() => localStorage.setItem("ucalendar.settings", "broken json"));
+	await page.reload();
+	await expect(page.locator("article h5")).toBeVisible();
+});
+
 test("event cards fit short phones without scrolling or clipping their text", async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 568 });
 	for (const date of ["2026-02-17", "2026-12-22"]) {

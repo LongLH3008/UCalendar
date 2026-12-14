@@ -36,18 +36,16 @@ export default function CalendarDayCell({
 			aria-current={isToday ? "date" : undefined}
 			className={cn(
 				styles.dayCell,
-				"relative flex flex-col items-center justify-center rounded-lg border-0 p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153157]",
+				"relative flex flex-col items-center justify-center rounded-lg border border-primary/10 p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 				!isToday && "cursor-pointer",
-				day.dateString === selectedDateString && "outline-2 outline-offset-2 outline-[#153157]",
+				day.dateString === selectedDateString && "outline-2 outline-offset-2 outline-primary",
 				isToday
-					? "bg-[#153157] text-white"
+					? "bg-primary text-gradient-foreground"
 					: day.isCurrentMonth
-						? "text-[#64748B]"
-						: "bg-[#FAFAFA] text-[#2A2A2A] opacity-50",
-				day.isCurrentMonth
-					? "border border-solid border-[#CBD5E1]"
-					: "border border-dashed border-[#94A3B8]",
-				!isToday && day.isCurrentMonth && isWeekend && "bg-blue-400/5",
+						? "text-muted-foreground"
+						: "bg-background text-muted-foreground opacity-50",
+				day.isCurrentMonth ? "border-solid" : "border-dashed",
+				!isToday && day.isCurrentMonth && isWeekend && "bg-primary/5",
 			)}
 		>
 			{(hasEvents || special) && (
@@ -77,7 +75,9 @@ export default function CalendarDayCell({
 			>
 				{day.solar.day}
 			</span>
-			<span className={cn("text-xs font-normal tabular-nums", special && !isToday && "text-red-500")}>
+			<span
+				className={cn("text-xs font-normal tabular-nums", special && !isToday && "text-secondary-text")}
+			>
 				{day.lunar.day}
 				{special ? `/${day.lunar.month}` : ""}
 			</span>

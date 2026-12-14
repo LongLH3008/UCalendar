@@ -1,40 +1,18 @@
 "use client";
 
 import { NextIntlClientProvider } from "next-intl";
-import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
+import { createContext, useContext, useEffect } from "react";
 import type { ReactNode } from "react";
-import { isLocale, localeCookie, localeMaxAge, localeStorageKey } from "./config";
+import { isLocale, localeCookie, localeMaxAge } from "./config";
+import useSettings from "@/core/settings/useSettings";
+import { updateSettings } from "@/core/settings/settings";
+import ThemeProvider from "@/components/settings/ThemeProvider";
 import type { Locale } from "./config";
 import en from "./messages/en.json";
 import vi from "./messages/vi.json";
 
 const messages = { en, vi };
-const changeEvent = "ucalendar:locale-change";
 const LocaleContext = createContext<((locale: Locale) => void) | null>(null);
-
-function readLocale(fallback: Locale): Locale {
-	try {
-		const stored = localStorage.getItem(localeStorageKey);
-		if (isLocale(stored)) return stored;
-	} catch {
-		// Cookies remain available when localStorage is disabled.
-	}
-	const cookie = document.cookie.split("; ").find((entry) => entry.startsWith(`${localeCookie}=`));
-	const value = cookie?.slice(localeCookie.length + 1);
-	return isLocale(value) ? value : fallback;
-}
-
-function subscribe(notify: () => void) {
-	const onStorage = (event: StorageEvent) => {
-		if (event.key === localeStorageKey || event.key === null) notify();
-	};
-	window.addEventListener(changeEvent, notify);
-	window.addEventListener("storage", onStorage);
-	return () => {
-		window.removeEventListener(changeEvent, notify);
-		window.removeEventListener("storage", onStorage);
-	};
-}
 
 function writeCookie(locale: Locale) {
 	const secure = window.location.protocol === "https:" ? "; Secure" : "";
@@ -43,13 +21,8 @@ function writeCookie(locale: Locale) {
 
 function changeLocale(locale: Locale) {
 	if (!isLocale(locale)) return;
-	try {
-		localStorage.setItem(localeStorageKey, locale);
-	} catch {
-		// Keep changing the language through the cookie when storage is unavailable.
-	}
+	updateSettings({ locale });
 	writeCookie(locale);
-	window.dispatchEvent(new Event(changeEvent));
 }
 
 export function useChangeLocale() {
@@ -59,7 +32,7 @@ export function useChangeLocale() {
 }
 
 export default function LocaleProvider({ children, initialLocale }: { children: ReactNode; initialLocale: Locale }) {
-	const locale = useSyncExternalStore(subscribe, () => readLocale(initialLocale), () => initialLocale);
+	const { locale } = useSettings(initialLocale);
 
 	useEffect(() => {
 		writeCookie(locale);
@@ -71,7 +44,7 @@ export default function LocaleProvider({ children, initialLocale }: { children: 
 	return (
 		<LocaleContext.Provider value={changeLocale}>
 			<NextIntlClientProvider locale={locale} messages={messages[locale]} timeZone='Asia/Ho_Chi_Minh'>
-				{children}
+				<ThemeProvider>{children}</ThemeProvider>
 			</NextIntlClientProvider>
 		</LocaleContext.Provider>
 	);
