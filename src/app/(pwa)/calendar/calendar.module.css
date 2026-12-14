@@ -78,6 +78,7 @@
 .todayHero > p { font-size: 22px; line-height: 28px; }
 .todayLunar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 15%, transparent); padding-top: 12px; font-size: 16px; }
 .todayEvents { font-size: 16px; line-height: 1.5; }
+.todayHero > .todayMonthYear { font-size: 13px; line-height: 18px; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.7; }
 
 .dayCell > span:nth-last-child(2) { font-size: 16px; line-height: 18px; }
 .dayCell > span:last-child { font-size: 11px; line-height: 12px; }
@@ -98,6 +99,16 @@
 	.todayNumber { font-size: clamp(40px, 22cqh, 64px); }
 	.todayLunar { padding-top: 0; border: 0; font-size: 15px; line-height: 20px; }
 	.todayEvents { font-size: 14px; line-height: 20px; }
+	.todayHero > .todayMonthYear { font-size: 12px; line-height: 16px; }
+}
+
+@media (max-height: 600px) and (orientation: portrait) {
+	.calendarInner > header { padding-block: 4px; }
+	.calendarInner > header h5 { font-size: 26px; line-height: 32px; }
+}
+
+@container (max-height: 200px) {
+	.todayContent { gap: 2px; }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {

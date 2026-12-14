@@ -40,6 +40,7 @@ test("all other dates share the day dialog with matching background and restore 
 	const dialog = page.getByRole("dialog");
 	await expect(dialog).toHaveCount(1);
 	await expect(dialog.locator("time")).toHaveText("14");
+	await expect(dialog.getByText("02/2026", { exact: true })).toBeVisible();
 	await expect(dialog).toContainText(lunarLabel(2026, 2, 14));
 	await expect(dialog).not.toContainText("Solar");
 	await expect(dialog).toContainText("Lunar");
@@ -103,6 +104,7 @@ test("phone layout keeps controls visible including six week months and year sel
 		await expect(page.getByRole("region", { name: "Today", exact: true })).toBeVisible();
 		const todayCard = page.getByRole("region", { name: "Today", exact: true });
 		await expect(todayCard.locator("time")).toHaveText("18");
+		await expect(todayCard.getByText("02/2026", { exact: true })).toBeVisible();
 		expect(await todayCard.locator("time").evaluate(element => {
 			const weekday = element.nextElementSibling!;
 			return weekday.getBoundingClientRect().top >= element.getBoundingClientRect().bottom;
