@@ -7,6 +7,7 @@ import { Moon, Paperclip } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useCalendar } from "../_hooks/useCalendar";
 import type { CalendarDay } from "../calendar.types";
+import styles from "../calendar.module.css";
 
 type Props = {
 	day: CalendarDay;
@@ -39,6 +40,7 @@ export default function CalendarDayCell({ day }: Props) {
 			title={day.events.map((event) => event.name[locale]).join(" · ") || undefined}
 			aria-current={isToday ? "date" : undefined}
 			className={cn(
+				styles.dayCell,
 				"flex relative aspect-square flex-col items-center justify-center rounded-lg border p-1",
 				day.events.length > 0 && "ring-1 ring-[#153157]/50",
 				hasEvents && "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153157]",

@@ -6,18 +6,22 @@ import styles from "../calendar.module.css";
 import CalendarGrid from "./CalendarGrid";
 import CalendarHeader from "./CalendarHeader";
 import CalendarWeekdays from "./CalendarWeekdays";
+import CalendarNavigation from "./CalendarNavigation";
+import CalendarToday from "./CalendarToday";
 
 export default function Calendar() {
 	const { changeMonth, currentTime, motion } = useCalendar();
 	const swipeHandlers = useCalendarSwipe(changeMonth);
 
 	return (
-		<article className='bg-[#FEF9F3] h-screen font-sans flex flex-col gap-10 justify-center items-center'>
-			<div className='max-w-[calc(100%-16px)] sm:max-w-96 w-full mx-auto'>
+		<article className={styles.calendar}>
+			<div className={styles.calendarInner}>
 				<CalendarHeader />
+				<CalendarToday />
+				<section className={styles.month} aria-label='Calendar'>
 				<div
 					{...swipeHandlers}
-					className='bg-[#FEF9F3] mt-4 w-full h-full touch-none select-none overflow-hidden'
+					className='w-full touch-none select-none overflow-hidden'
 				>
 					<CalendarWeekdays />
 					<div
@@ -28,6 +32,8 @@ export default function Calendar() {
 						<CalendarGrid />
 					</div>
 				</div>
+				<CalendarNavigation />
+				</section>
 			</div>
 		</article>
 	);

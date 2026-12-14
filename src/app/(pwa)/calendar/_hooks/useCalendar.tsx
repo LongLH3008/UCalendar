@@ -34,7 +34,12 @@ const useLogicCalendar = () => {
 	};
 
 	const calendarWeeks = generateMonthCalendar(currentTime.year, currentTime.month);
-	return { changeMonth, calendarWeeks, currentTime, dateOfWeek: DATE_OF_WEEK, todayDateString, motion, openDate, selectedDateString };
+	const changeYear = (year: number) => {
+		if (!Number.isInteger(year) || year < 1900 || year > 2199) return;
+		setCurrentTime((previous) => ({ ...previous, year }));
+		setMotion(null);
+	};
+	return { changeMonth, changeYear, calendarWeeks, currentTime, dateOfWeek: DATE_OF_WEEK, todayDateString, motion, openDate, selectedDateString };
 };
 
 const CalendarContext = createContext<ReturnType<typeof useLogicCalendar> | null>(null);
