@@ -42,12 +42,12 @@ export default function CalendarDayCell({
 				isToday
 					? "bg-[#153157] text-white"
 					: day.isCurrentMonth
-						? "bg-blue-300/5 text-[#64748B]"
+						? "text-[#64748B]"
 						: "bg-[#FAFAFA] text-[#2A2A2A] opacity-50",
 				day.isCurrentMonth
 					? "border border-solid border-[#CBD5E1]"
 					: "border border-dashed border-[#94A3B8]",
-				!isToday && day.isCurrentMonth && isWeekend && "bg-blue-400/8",
+				!isToday && day.isCurrentMonth && isWeekend && "bg-blue-400/5",
 			)}
 		>
 			{(hasEvents || special) && (
