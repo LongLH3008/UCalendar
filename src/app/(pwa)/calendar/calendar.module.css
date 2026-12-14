@@ -3,7 +3,7 @@
 	height: 100dvh;
 	background: #fef9f3;
 	font-family: var(--font-inter), sans-serif;
-	padding: calc(52px + env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px));
+	padding: calc(12px + env(safe-area-inset-top, 0px)) 8px calc(24px + env(safe-area-inset-bottom, 0px));
 	color: #153157;
 }
 
@@ -20,12 +20,13 @@
 .today {
 	position: relative;
 	flex: 1 1 auto;
-	min-height: 140px;
+	min-height: 0;
 	margin-inline: 4px;
-	overflow: auto;
+	overflow: clip;
 	border-radius: 24px;
 	background: linear-gradient(135deg, #f1e8dc, #f8f1e8 55%, #e7ece7);
 	isolation: isolate;
+	container-type: size;
 }
 
 .todayNumber {
@@ -36,24 +37,64 @@
 	font-variant-numeric: tabular-nums;
 }
 
-.month { flex: 0 0 auto; }
+.month {
+	--day-height: clamp(28px, calc((100dvh - 400px) / 6), 54px);
+	flex: 0 0 auto;
+}
+
+.monthGrid {
+	display: grid;
+	grid-template-rows: repeat(6, var(--day-height));
+	gap: 4px;
+	padding: 8px;
+}
+
+.dayDetail {
+	margin: 0;
+	height: min(400px, 75dvh);
+	min-height: 300px;
+	max-height: 85dvh;
+	border-radius: inherit;
+}
 
 .dayCell {
-	height: clamp(36px, 6dvh, 54px);
+	height: var(--day-height);
 	aspect-ratio: auto;
 }
 
+.todayContent { position: relative; display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
+.todayHero { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.todayLunar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 15%, transparent); padding-top: 12px; font-size: 14px; }
+.todayEvents { font-size: 14px; line-height: 1.5; }
+
+.dayCell > span:nth-last-child(2) { font-size: 16px; line-height: 18px; }
+.dayCell > span:last-child { font-size: 11px; line-height: 12px; }
+
 @media (max-height: 700px) {
 	.calendarInner { gap: 6px; }
-	.today { min-height: 100px; }
-	.today > div:last-child { padding: 12px 16px; gap: 6px; }
-	.todayNumber { font-size: 48px; }
+	.monthGrid { gap: 3px; padding-block: 4px; }
+	.dayCell { padding: 0; }
+	.dayCell > span:nth-last-child(2) { font-size: 14px; line-height: 16px; }
+	.dayCell > span:last-child { font-size: 10px; line-height: 11px; }
 }
 
-@media (max-height: 540px) {
-	.calendar { height: auto; min-height: 100dvh; }
-	.calendarInner { height: auto; }
-	.today { min-height: 190px; }
+@container (max-height: 320px) {
+	.todayContent { padding: clamp(8px, 4cqh, 16px) 16px; gap: clamp(3px, calc((100cqh - 160px) / 8), 14px); }
+	.todayContent > p:first-child { font-size: 10px; line-height: 14px; }
+	.todayHero { flex-direction: row; justify-content: center; gap: 8px; }
+	.todayHero > p { font-size: 14px; line-height: 20px; }
+	.todayNumber { font-size: clamp(32px, 20cqh, 56px); }
+	.todayLunar { padding-top: 0; border: 0; font-size: 12px; line-height: 18px; }
+	.todayEvents { font-size: 12px; line-height: 16px; }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+	.calendar { padding-top: 8px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+	.calendarInner { max-width: 840px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); gap: 6px 12px; }
+	.calendarInner > header { grid-column: 1 / -1; padding-block: 0; }
+	.month { --day-height: clamp(20px, calc((100dvh - 220px) / 6), 30px); }
+	.dayCell > span:nth-last-child(2) { font-size: 12px; line-height: 12px; }
+	.dayCell > span:last-child { font-size: 10px; line-height: 10px; }
 }
 
 .monthTransition {

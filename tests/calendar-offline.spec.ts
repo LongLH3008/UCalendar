@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { vietnamEvents } from "../src/core/calendar-events/vietnam-events";
 
 test("all event images are precached and an unseen event dialog displays its image offline", async ({ page, context }) => {
-	await page.clock.setFixedTime(new Date("2026-02-17T09:00:00+07:00"));
+	await page.clock.setFixedTime(new Date("2026-02-18T09:00:00+07:00"));
 	await page.goto("/calendar");
 	await page.evaluate(async () => { await navigator.serviceWorker.ready; });
 	await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
@@ -18,7 +18,7 @@ test("all event images are precached and an unseen event dialog displays its ima
 		expect(result.bytes, result.url).toBeGreaterThan(0);
 	}
 	await page.getByRole("button", { name: /Vietnamese Lunar New Year/ }).click();
-	const image = page.getByRole("dialog").getByRole("img");
+	const image = page.getByRole("dialog").locator("img");
 	await expect(image).toHaveAttribute("src", "/event/tet-16x9.webp");
 	await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
 });

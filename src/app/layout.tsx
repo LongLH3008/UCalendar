@@ -1,4 +1,3 @@
-import LanguageSwitcher from "@/components/shared/LanguageSwitcher";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import LocaleProvider from "@/i18n/LocaleProvider";
 import type { Metadata, Viewport } from "next";
@@ -38,9 +37,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 		<html lang={locale} className={`${font.variable} h-full antialiased`}>
 			<body>
 				<LocaleProvider initialLocale={locale}>
-					<div className='absolute right-4 top-4 z-10'>
-						<LanguageSwitcher />
-					</div>
 					{children}
 				</LocaleProvider>
 			</body>
