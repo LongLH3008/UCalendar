@@ -23,10 +23,10 @@ export default function CalendarToday({ dateString, dialog = false }: { dateStri
 			<div className='absolute inset-0 bg-linear-to-t from-[#102847]/95 via-[#102847]/75 to-[#102847]/40' />
 		</>}
 		<div className={`${styles.todayContent} ${events.length ? "text-white" : "text-[#153157]"}`}>
-			<p className='text-xs font-medium uppercase tracking-[0.18em] opacity-65'>{dialog ? (vi ? "Thông tin ngày" : "Day details") : (vi ? "Hôm nay" : "Today")}</p>
+			<p className='text-xs font-medium uppercase tracking-[0.18em] opacity-80'>{dialog ? (vi ? "Thông tin ngày" : "Day details") : (vi ? "Hôm nay" : "Today")}</p>
 			<div className={styles.todayHero}><span className={styles.todayNumber}>{lunar.day.toString().padStart(2, "0")}</span><p className='text-lg font-semibold capitalize'>{new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(date)}</p></div>
 			<p className={styles.todayLunar}><Moon size={16} strokeWidth={1.5} /><span>{vi ? "Âm lịch" : "Lunar"} <strong className='font-semibold'>{lunar.day}/{lunar.month}/{lunar.year}</strong>{lunar.isLeapMonth ? (vi ? " · tháng nhuận" : " · leap month") : ""}</span></p>
-			<div className={styles.todayEvents}>{events.length ? events.map(event => <p key={event.id} className='font-medium'>{event.name[locale]}</p>) : <p className='text-xs opacity-55'>{dialog ? (vi ? "Ngày này không có sự kiện." : "No events on this day.") : (vi ? "Hôm nay không có sự kiện." : "No events today.")}</p>}</div>
+			<div className={styles.todayEvents}>{events.length ? events.map(event => <p key={event.id} className='font-medium'>{event.name[locale]}</p>) : <p className='opacity-70'>{dialog ? (vi ? "Ngày này không có sự kiện." : "No events on this day.") : (vi ? "Hôm nay không có sự kiện." : "No events today.")}</p>}</div>
 		</div>
 	</section>;
 }

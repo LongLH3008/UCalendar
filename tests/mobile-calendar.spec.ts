@@ -16,6 +16,7 @@ test("today shortcut stays outside the day card and hides on the current month",
 	const shortcut = page.getByRole("button", { name: "Go to today", exact: true });
 	await expect(shortcut).toHaveCount(0);
 	await page.getByRole("button", { name: "Next month", exact: true }).click();
+	await expect(shortcut).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 	await expect(page.getByRole("navigation", { name: "Month", exact: true }).getByRole("button", { name: "Go to today", exact: true })).toBeVisible();
 	await expect(page.getByRole("region", { name: "Today", exact: true }).getByRole("button")).toHaveCount(0);
 	await shortcut.click();
@@ -106,6 +107,8 @@ test("phone layout keeps controls visible including six week months and year sel
 		expect(settings!.x + settings!.width).toBeLessThanOrEqual(size.width);
 		const calendar = page.getByRole("region", { name: "Calendar", exact: true });
 		const initialBounds = (await calendar.boundingBox())!;
+		const cell = (await calendar.getByRole("button").first().boundingBox())!;
+		expect(cell.width).toBeCloseTo(cell.height, 1);
 		for (let i = 0; i < 6; i++) {
 			await page.getByRole("button", { name: "Next month", exact: true }).click();
 			const bounds = (await calendar.boundingBox())!;

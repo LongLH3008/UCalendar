@@ -32,7 +32,7 @@ export default function Calendar({ settingsContent }: { settingsContent?: ReactN
 				<section className={styles.month} aria-label='Calendar'>
 				<div
 					{...swipeHandlers}
-					className='w-full touch-none select-none overflow-hidden'
+					className={`${styles.monthBody} touch-none select-none overflow-hidden`}
 				>
 					<CalendarWeekdays />
 					<div

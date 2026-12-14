@@ -13,7 +13,7 @@ export default function CalendarNavigation() {
 	const buttonClass = "flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#153157]/15 px-3 text-sm font-medium text-[#153157] transition-colors hover:bg-white active:bg-[#153157]/10 focus-visible:outline-2";
 	return <nav aria-label='Month' className={`grid gap-3 px-2 pb-1 pt-2 ${showToday ? "grid-cols-[44px_minmax(0,1fr)_44px]" : "grid-cols-2"}`}>
 		<button type='button' className={buttonClass} aria-label={t("previousLabel")} title={t("previousLabel")} onClick={() => changeMonth("prev")}><ArrowLeft size={17} strokeWidth={1.5} /><span className={showToday ? "sr-only" : undefined}>{t("previousLabel")}</span></button>
-		{showToday && <button type='button' onClick={() => openDate(todayDateString)} className={`${buttonClass} bg-[#153157]/5`}><CalendarCheck size={17} strokeWidth={1.5} />{vi ? "Về hôm nay" : "Go to today"}</button>}
+		{showToday && <button type='button' onClick={() => openDate(todayDateString)} className={`${buttonClass} bg-transparent hover:bg-transparent active:bg-transparent`}><CalendarCheck size={17} strokeWidth={1.5} />{vi ? "Về hôm nay" : "Go to today"}</button>}
 		<button type='button' className={buttonClass} aria-label={t("nextLabel")} title={t("nextLabel")} onClick={() => changeMonth("next")} ><span className={showToday ? "sr-only" : undefined}>{t("nextLabel")}</span><ArrowRight size={17} strokeWidth={1.5} /></button>
 	</nav>;
 }
