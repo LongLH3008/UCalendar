@@ -45,7 +45,7 @@ export default function CalendarDayCell({
 						? "text-muted-foreground"
 						: "bg-background text-muted-foreground opacity-50",
 				day.isCurrentMonth ? "border-solid" : "border-dashed",
-				!isToday && day.isCurrentMonth && isWeekend && "bg-primary/5",
+				!isToday && day.isCurrentMonth && isWeekend && "bg-secondary/10",
 			)}
 		>
 			{(hasEvents || special) && (
