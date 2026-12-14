@@ -39,6 +39,7 @@ test("all other dates share the day dialog with matching background and restore 
 	await solar.tap();
 	const dialog = page.getByRole("dialog");
 	await expect(dialog).toHaveCount(1);
+	await expect(dialog.locator("time")).toHaveText("14");
 	await expect(dialog).toContainText(lunarLabel(2026, 2, 14));
 	await expect(dialog).not.toContainText("Solar");
 	await expect(dialog).toContainText("Lunar");
@@ -101,6 +102,11 @@ test("phone layout keeps controls visible including six week months and year sel
 		await page.setViewportSize(size);
 		await expect(page.getByRole("region", { name: "Today", exact: true })).toBeVisible();
 		const todayCard = page.getByRole("region", { name: "Today", exact: true });
+		await expect(todayCard.locator("time")).toHaveText("18");
+		expect(await todayCard.locator("time").evaluate(element => {
+			const weekday = element.nextElementSibling!;
+			return weekday.getBoundingClientRect().top >= element.getBoundingClientRect().bottom;
+		})).toBe(true);
 		expect(await todayCard.evaluate(element => element.scrollHeight - element.clientHeight), `card overflow at ${size.height}`).toBeLessThanOrEqual(1);
 		expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), `page overflow at ${size.height}`).toBeLessThanOrEqual(1);
 		const settings = await page.getByRole("button", { name: "Settings", exact: true }).boundingBox();
@@ -109,6 +115,14 @@ test("phone layout keeps controls visible including six week months and year sel
 		const initialBounds = (await calendar.boundingBox())!;
 		const cell = (await calendar.getByRole("button").first().boundingBox())!;
 		expect(cell.width).toBeCloseTo(cell.height, 1);
+		const gaps = await calendar.getByRole("button").evaluateAll(buttons => {
+			const first = buttons[0].getBoundingClientRect();
+			const second = buttons[1].getBoundingClientRect();
+			const nextWeek = buttons[7].getBoundingClientRect();
+			return { x: second.left - first.right, y: nextWeek.top - first.bottom };
+		});
+		expect(gaps.x).toBeCloseTo(4, 1);
+		expect(gaps.y).toBeCloseTo(4, 1);
 		for (let i = 0; i < 6; i++) {
 			await page.getByRole("button", { name: "Next month", exact: true }).click();
 			const bounds = (await calendar.boundingBox())!;

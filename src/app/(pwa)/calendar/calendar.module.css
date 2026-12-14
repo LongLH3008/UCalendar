@@ -44,7 +44,7 @@
 
 .monthGrid {
 	display: grid;
-	grid-template-rows: repeat(6, var(--day-height));
+	grid-template-rows: repeat(6, calc((100cqw - 40px) / 7));
 	gap: 4px;
 	padding: 8px;
 }
@@ -52,6 +52,7 @@
 .monthBody {
 	width: min(100%, calc(7 * var(--day-height) + 40px));
 	margin-inline: auto;
+	container-type: inline-size;
 }
 
 .dayDetail {
@@ -83,7 +84,7 @@
 
 @media (max-height: 700px) {
 	.calendarInner { gap: 6px; }
-	.monthGrid { gap: 3px; padding-block: 4px; }
+	.monthGrid { padding-block: 4px; }
 	.dayCell { padding: 0; }
 	.dayCell > span:nth-last-child(2) { font-size: 14px; line-height: 16px; }
 	.dayCell > span:last-child { font-size: 10px; line-height: 10px; }
@@ -92,7 +93,7 @@
 @container (max-height: 380px) {
 	.todayContent { padding: clamp(8px, 4cqh, 16px) 16px; gap: clamp(3px, calc((100cqh - 160px) / 8), 14px); }
 	.todayContent > p:first-child { font-size: 12px; line-height: 16px; }
-	.todayHero { flex-direction: row; justify-content: center; gap: 8px; }
+	.todayHero { justify-content: center; gap: 2px; }
 	.todayHero > p { font-size: 18px; line-height: 24px; }
 	.todayNumber { font-size: clamp(40px, 22cqh, 64px); }
 	.todayLunar { padding-top: 0; border: 0; font-size: 15px; line-height: 20px; }
