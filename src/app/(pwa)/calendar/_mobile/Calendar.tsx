@@ -47,7 +47,7 @@ export default function Calendar({ settingsContent }: { settingsContent?: ReactN
 				</section>
 			</div>
 			<Dialog open={detailDate !== null} onOpenChange={open => { if (!open) setDetailDate(null); }}>
-				<DialogContent className='max-h-[85dvh] w-[calc(100%-1rem)] max-w-105 gap-0 overflow-y-auto border-0 bg-[#fef9f3] p-0 [&>button]:z-10 [&>button]:bg-white/90 [&>button]:text-[#153157]' onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}>
+				<DialogContent className='max-h-[85dvh] w-[calc(100%-1rem)] max-w-105 gap-0 overflow-y-auto border-0 bg-[#FAFAFA] p-0 [&>button]:z-10 [&>button]:bg-white/90 [&>button]:text-[#153157]' onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}>
 					<DialogHeader className='sr-only'><DialogTitle>{vi ? "Thông tin ngày" : "Day details"}</DialogTitle><DialogDescription>{detailDate}</DialogDescription></DialogHeader>
 					{detailDate && <CalendarToday dateString={detailDate} dialog />}
 				</DialogContent>

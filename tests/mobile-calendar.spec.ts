@@ -35,6 +35,8 @@ test("all other dates share the day dialog with matching background and restore 
 	}
 	const today = page.locator('[aria-current="date"]');
 	await expect(today).toBeDisabled();
+	const cardBackground = await page.getByRole("region", { name: "Today", exact: true }).evaluate(element => getComputedStyle(element).backgroundImage);
+	await expect(today).toHaveCSS("background-image", cardBackground);
 	const solar = page.getByRole("button", { name: /Valentine's Day/ });
 	await solar.tap();
 	const dialog = page.getByRole("dialog");
@@ -54,7 +56,7 @@ test("all other dates share the day dialog with matching background and restore 
 	await page.getByRole("button", { name: "February 2, 2026", exact: true }).tap();
 	await expect(dialog).toHaveCount(1);
 	await expect(dialog).toContainText(lunarLabel(2026, 2, 2));
-	await expect(dialog).toContainText("No events on this day.");
+	await expect(dialog).not.toContainText("No events");
 	await expect(dialog.locator("img")).toHaveCount(0);
 	await page.keyboard.press("Escape");
 	await page.getByRole("button", { name: "January 26, 2026", exact: true }).tap();

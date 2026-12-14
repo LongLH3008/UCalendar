@@ -1,7 +1,7 @@
 .calendar {
 	min-height: 100svh;
 	height: 100dvh;
-	background: #fef9f3;
+	background: #FAFAFA;
 	font-family: var(--font-inter), sans-serif;
 	padding: calc(12px + env(safe-area-inset-top, 0px)) 8px calc(24px + env(safe-area-inset-bottom, 0px));
 	color: #153157;
@@ -24,7 +24,7 @@
 	margin-inline: 4px;
 	overflow: clip;
 	border-radius: 24px;
-	background: linear-gradient(135deg, #f1e8dc, #f8f1e8 55%, #e7ece7);
+	background: linear-gradient(135deg, #153157, #1c426e 55%, #285685);
 	isolation: isolate;
 	container-type: size;
 }

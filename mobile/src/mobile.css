@@ -1,6 +1,6 @@
-:root { --font-inter: system-ui, sans-serif; background: #fef9f3; }
+:root { --font-inter: system-ui, sans-serif; background: #FAFAFA; }
 body { margin: 0; }
-.mobile-shell { min-height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); background: #fef9f3; }
+.mobile-shell { min-height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); background: #FAFAFA; }
 .mobile-shell article { height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 0; padding-top: 12px; }
 @import "../../src/app/globals.css";
 @source "../../src";
