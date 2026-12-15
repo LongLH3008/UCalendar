@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { vietnamEvents } from "../src/core/calendar-events/vietnam-events";
 
+test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
 test("all event images are precached and an unseen event dialog displays its image offline", async ({
 	page,
 	context,
@@ -35,7 +37,7 @@ test("all event images are precached and an unseen event dialog displays its ima
 	}
 	await page.getByRole("button", { name: /Vietnamese Lunar New Year/ }).click();
 	const image = page.getByRole("dialog").locator("img");
-	await expect(image).toHaveAttribute("src", "/event/tet.webp");
+	await expect(image).toHaveAttribute("src", vietnamEvents.find(event => event.id === "tet")!.image.src);
 	await expect
 		.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0))
 		.toBe(true);
@@ -68,6 +70,15 @@ test("calendar can reload and reopen offline after its first online visit", asyn
 	await expect(reopened.getByRole("article").getByRole("heading")).toHaveText(currentMonth);
 	await reopened.getByRole("button", { name: "Next month", exact: true }).click();
 	await expect(reopened.getByRole("article").getByRole("heading")).not.toHaveText(currentMonth);
+
+	// First-ever settings open happens offline: its lazy chunk must be precached.
+	await reopened.getByRole("button", { name: "Settings", exact: true }).click();
+	const settings = reopened.getByRole("dialog");
+	await expect(settings.getByRole("button", { name: "Primary", exact: true })).toBeVisible();
+	await settings.getByRole("button", { name: "Primary", exact: true }).click();
+	await expect(settings.getByRole("slider").first()).toBeVisible();
+	await settings.getByRole("button", { name: "Tiếng Việt", exact: true }).click();
+	await expect(settings.getByRole("heading", { name: "Cài đặt", exact: true })).toBeVisible();
 });
 
 test("legacy start URL and Vietnamese calendar work offline", async ({ page, context }) => {

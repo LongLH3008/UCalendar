@@ -1,504 +1,474 @@
 import type { CalendarEventImage } from "./calendar-event.types";
 
-// Event photographs: 16:9, people in context, original backgrounds retained.
+// Curated event images; thematic illustrations are identified in their alt text.
+// Full attribution and transformation details: public/event/sources.json.
 export const eventImages = {
 	"valentines-day": {
-		src: "/event/valentines-day.webp",
-		alt: {
-			vi: "Cặp đôi chia sẻ bánh quy dịp Valentine",
-			en: "A couple sharing a cookie for Valentine’s Day",
+		"src": "/event/valentines-day-6230036333.webp",
+		"alt": {
+			"vi": "Thiệp Valentine cổ với hình trái tim và hoa",
+			"en": "A vintage Valentine greeting card with a heart and flowers"
 		},
-		width: 960,
-		height: 540,
-		author: "Shixart1985",
-		license: "CC BY 2.0",
-		licenseUrl: "https://creativecommons.org/licenses/by/2.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:Valentines_couple_sharing_cookie.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Upload: Chordboard",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Antique_Valentine_1909_01.jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Antique_Valentine_1909_01.jpg"
 	},
 	"international-day-of-happiness": {
-		src: "/event/international-day-of-happiness.webp",
-		alt: {
-			vi: "Những người phụ nữ cùng cười vui tại Rotterdam",
-			en: "Women laughing together in Rotterdam",
+		"src": "/event/international-day-of-happiness-254df9bea9.webp",
+		"alt": {
+			"vi": "Tranh tường mang thông điệp gìn giữ hạnh phúc, minh họa Ngày Quốc tế Hạnh phúc",
+			"en": "A mural about caring for happiness, illustrating the International Day of Happiness"
 		},
-		width: 960,
-		height: 540,
-		author: "Peter van der Sluijs",
-		license: "CC BY-SA 3.0",
-		licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:Laughing_women_ladiesrun_Rotterdam.JPG",
+		"width": 960,
+		"height": 540,
+		"author": "Miguel Angel Masegosa Martínez",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Felicidad._%22Happiness_...if_you_get_it..._take_care_of_it%22_(33658361418).jpg"
 	},
 	"april-fools-day": {
-		src: "/event/april-fools-day.webp",
-		alt: {
-			vi: "Người tham gia lễ diễu hành Saint Stupid trong ngày Cá tháng Tư",
-			en: "Participants in the April Fools’ Saint Stupid’s Day Parade",
+		"src": "/event/april-fools-day-ad2977e3c5.webp",
+		"alt": {
+			"vi": "Mô hình tàu điện ngầm trồi lên mặt đường trong trò đùa Cá tháng Tư tại Copenhagen năm 2001",
+			"en": "A staged subway accident for an April Fools’ prank in Copenhagen in 2001"
 		},
-		width: 960,
-		height: 540,
-		author: "en:User:48states",
-		license: "CC BY-SA 3.0",
-		licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:SaintStupid.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Lars Andersen",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Aprilsnar_2001.png",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilsnar_2001.png"
 	},
 	"world-environment-day": {
-		src: "/event/world-environment-day.webp",
-		alt: {
-			vi: "Người tham gia hoạt động Ngày Môi trường Thế giới tại Maldives",
-			en: "People attending World Environment Day activities in the Maldives",
+		"src": "/event/world-environment-day-146aded368.webp",
+		"alt": {
+			"vi": "Đôi tay nâng cây non, minh họa việc bảo vệ môi trường",
+			"en": "Hands holding a seedling, illustrating environmental protection"
 		},
-		width: 960,
-		height: 540,
-		author: "The President's Office, Maldives",
-		license: "CC BY 4.0",
-		licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-		sourceUrl:
-			"https://commons.wikimedia.org/wiki/File:World_Environment_Day_2023_function_in_Maldives_(41).jpg",
+		"width": 960,
+		"height": 540,
+		"author": "This is a work (CG or photograph) by Danilo Prudêncio Silva . My Flickr .",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Ecologia.jpg"
 	},
-	halloween: {
-		src: "/event/halloween.webp",
-		alt: {
-			vi: "Người hóa trang diễu hành Halloween ở New York",
-			en: "Costumed participants at New York’s Halloween parade",
+	"halloween": {
+		"src": "/event/halloween-0131ae658a.webp",
+		"alt": {
+			"vi": "Bí ngô khắc mặt phát sáng trong dịp Halloween",
+			"en": "A glowing carved Halloween pumpkin"
 		},
-		width: 960,
-		height: 540,
-		author: "Tzim78",
-		license: "CC BY 4.0",
-		licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-		sourceUrl:
-			"https://commons.wikimedia.org/wiki/File:Skeleton_Masked_People_at_the_2016_NYC_Halloween_Parade.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Man vyi",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Balle-%C3%A0-leunettes_10.jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Balle-%C3%A0-leunettes_10.jpg"
 	},
 	"christmas-eve": {
-		src: "/event/christmas-eve.webp",
-		alt: {
-			vi: "Cộng đoàn tham dự thánh lễ đêm Giáng sinh",
-			en: "Congregation attending Christmas Eve Mass",
+		"src": "/event/christmas-eve-146cb57f21.webp",
+		"alt": {
+			"vi": "Tiểu cảnh Chúa giáng sinh tại Rome, minh họa đêm Giáng sinh",
+			"en": "A Nativity scene in Rome illustrating Christmas Eve"
 		},
-		width: 960,
-		height: 540,
-		author: "Marburg79",
-		license: "CC BY-SA 3.0",
-		licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:Christmas_Eve_Mass_2011.JPG",
+		"width": 960,
+		"height": 540,
+		"author": "User:Howardhudson",
+		"license": "CC BY 2.5",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Presepe_naples_rome2.jpg"
 	},
 	"christmas-day": {
-		src: "/event/christmas-day.webp",
-		alt: {
-			vi: "Dàn hợp xướng tại chợ Giáng sinh Bloor Street",
-			en: "A choir at the Bloor Street Christmas market",
+		"src": "/event/christmas-day-6d3bb48d3e.webp",
+		"alt": {
+			"vi": "Cây thông được trang trí mừng Giáng sinh",
+			"en": "A decorated Christmas tree"
 		},
-		width: 960,
-		height: 540,
-		author: "Chicken4War",
-		license: "CC BY-SA 4.0",
-		licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:Choir,_Bloor_Street_Christmas_market_2025.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "William Warby",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:A1_Christmas_Tree_photo.jpg"
 	},
 	"new-years-eve": {
-		src: "/event/new-years-eve.webp",
-		alt: {
-			vi: "Đám đông đón giao thừa dương lịch tại Sydney",
-			en: "Crowds welcoming New Year’s Eve in Sydney",
+		"src": "/event/new-years-eve-1776061f86.webp",
+		"alt": {
+			"vi": "Pháo hoa đón năm mới tại Eberhardzell, Đức",
+			"en": "New Year’s Eve fireworks in Eberhardzell, Germany"
 		},
-		width: 960,
-		height: 540,
-		author: "Studio Sarah Lou",
-		license: "CC BY 2.0",
-		licenseUrl: "https://creativecommons.org/licenses/by/2.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:New_Year%27s_Eve_Crowds_(4274071429).jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Andreas Weith",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Fireworks_on_New_Year%27s_Eve_in_a_small_Swabian_village_(1),_brightened.jpg"
 	},
 	"new-year": {
-		src: "/event/new-year.webp",
-		alt: {
-			vi: "Người tham gia diễu hành ngày đầu năm mới tại London",
-			en: "Participants at London’s New Year’s Day parade",
+		"src": "/event/new-year-f1074d9f47.webp",
+		"alt": {
+			"vi": "Pháo hoa chào năm mới 2013 tại Thành phố Mexico",
+			"en": "Fireworks welcoming 2013 in Mexico City"
 		},
-		width: 960,
-		height: 540,
-		author: "Roy Katzenberg",
-		license: "CC BY 2.0",
-		licenseUrl: "https://creativecommons.org/licenses/by/2.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:London%27s_New_Year%27s_Day_Parade_2014.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Eneas De Troya from Mexico City, México",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Mexico_City_New_Years_2013!_(8333128248).jpg"
 	},
 	"communist-party-founding": {
-		src: "/event/communist-party-founding.webp",
-		alt: {
-			vi: "Trường Chinh trình bày báo cáo tại Đại hội II của Đảng năm 1951",
-			en: "Truong Chinh presenting a report at the Party’s second congress in 1951",
+		"src": "/event/communist-party-founding-1aeb49d12b.webp",
+		"alt": {
+			"vi": "Biểu tượng búa liềm của Đảng Cộng sản Việt Nam",
+			"en": "The hammer and sickle symbol of the Communist Party of Vietnam"
 		},
-		width: 960,
-		height: 540,
-		author: "Unknown authorUnknown author",
-		license: "Public domain",
-		licenseUrl: "https://commons.wikimedia.org/wiki/File:ICP_1951c,_II_Party_Congress.jpg",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:ICP_1951c,_II_Party_Congress.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Original work by Eureka287, vector work by Lasse Havelund, final edit by ComradeBlots",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Communist_Party_of_Vietnam_flag_logo.svg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Communist_Party_of_Vietnam_flag_logo.svg"
 	},
 	"international-womens-day": {
-		src: "/event/international-womens-day.webp",
-		alt: {
-			vi: "Người tham gia diễu hành Ngày Quốc tế Phụ nữ tại Chicago",
-			en: "Participants in Chicago’s International Women’s Day march",
+		"src": "/event/international-womens-day-562c2c3863.webp",
+		"alt": {
+			"vi": "Áp phích Ngày Quốc tế Phụ nữ 8/3/1914 kêu gọi quyền bầu cử cho phụ nữ",
+			"en": "A March 8, 1914 Women’s Day poster calling for women’s suffrage"
 		},
-		width: 960,
-		height: 540,
-		author: "paul goyette",
-		license: "CC BY 4.0",
-		licenseUrl: "https://creativecommons.org/licenses/by/4.0",
-		sourceUrl:
-			"https://commons.wikimedia.org/wiki/File:Chicago_International_Women%27s_Day_March_-_2026_-_33.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Karl Maria Stadler (1888 – nach 1943)",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Frauentag_1914_Heraus_mit_dem_Frauenwahlrecht.jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Frauentag_1914_Heraus_mit_dem_Frauenwahlrecht.jpg"
 	},
 	"labor-day": {
-		src: "/event/labor-day.webp",
-		alt: {
-			vi: "Người lao động diễu hành ngày Quốc tế Lao động tại Berlin",
-			en: "Workers marching on International Workers’ Day in Berlin",
+		"src": "/event/labor-day-00e00e8838.webp",
+		"alt": {
+			"vi": "Tranh khắc sự kiện Haymarket, gắn với lịch sử Ngày Quốc tế Lao động",
+			"en": "An engraving of the Haymarket affair associated with the history of International Workers’ Day"
 		},
-		width: 960,
-		height: 540,
-		author: "Reise Reise",
-		license: "CC BY-SA 3.0",
-		licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:1.-Mai-Demonstration_Berlin_2005_(1).jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Thure de Thulstrup",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:HaymarketRiot-Harpers.jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:HaymarketRiot-Harpers.jpg"
 	},
 	"vietnamese-womens-day": {
-		src: "/event/vietnamese-womens-day.webp",
-		alt: {
-			vi: "Nữ sinh Việt Nam mặc áo dài tại Đại học Bách khoa Hà Nội",
-			en: "Vietnamese women students wearing ao dai at Hanoi University of Technology",
+		"src": "/event/vietnamese-womens-day-70c34aee48.webp",
+		"alt": {
+			"vi": "Bộ sưu tập áo dài tại Bảo tàng Phụ nữ Việt Nam, minh họa Ngày Phụ nữ Việt Nam",
+			"en": "An ao dai collection at the Vietnamese Women’s Museum, illustrating Vietnamese Women’s Day"
 		},
-		width: 960,
-		height: 540,
-		author: "en:user:Xcanbiet",
-		license: "CC BY-SA 3.0",
-		licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:HUT_students_in_ao_dai.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Daderot",
+		"license": "CC0",
+		"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_dai_collection_-_Vietnamese_Women%27s_Museum_-_Hanoi,_Vietnam_-_DSC04141.JPG"
 	},
 	"vietnam-culture-day": {
-		src: "/event/vietnam-culture-day.webp",
-		alt: {
-			vi: "Người biểu diễn múa truyền thống Việt Nam",
-			en: "Performers celebrating Vietnamese traditional dance",
+		"src": "/event/vietnam-culture-day-78df178cf8.webp",
+		"alt": {
+			"vi": "Trống đồng Đông Sơn, di sản văn hóa Việt Nam",
+			"en": "A Dong Son bronze drum representing Vietnamese cultural heritage"
 		},
-		width: 960,
-		height: 540,
-		author: "Bngann1508",
-		license: "CC BY-SA 4.0",
-		licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:Vietnamese_dance_celebrate_new_year.jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Grenouille vert",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Trong_dong_Dong_Son.jpg"
 	},
-	tet: {
-		src: "/event/tet.webp",
-		alt: {
-			vi: "Người dân tham gia sinh hoạt Tết Nguyên đán",
-			en: "People celebrating Vietnamese Lunar New Year",
+	"tet": {
+		"src": "/event/tet-7e68df941c.webp",
+		"alt": {
+			"vi": "Gia đình Việt Nam quây quần gói bánh tét đón Tết Nguyên đán",
+			"en": "A Vietnamese family gathering to make bánh tét for Lunar New Year"
 		},
-		width: 960,
-		height: 540,
-		author: "calflier001",
-		license: "CC BY-SA 2.0",
-		licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-		sourceUrl:
-			"https://commons.wikimedia.org/wiki/File:SAIGON_HO_CHI_MINH_CITY_DURING_TET(NEW_YEAR)_CELEBRATIONS_VIETNAM_JAN_2012_(7041595473).jpg",
+		"width": 960,
+		"height": 540,
+		"author": "This is Thảo",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Tet_holiday_in_Vietnam.jpg"
 	},
 	"phat-dan": {
-		src: "/event/phat-dan.webp",
-		alt: {
-			vi: "Người tham dự Đại lễ Phật đản năm 2024",
-			en: "People attending Vesak celebrations in 2024",
+		"src": "/event/phat-dan-b1c014c4b0.webp",
+		"alt": {
+			"vi": "Trang trí mừng lễ Phật Đản tại Sa Đéc",
+			"en": "Vesak decorations in Sa Dec, Vietnam"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl: "https://baochinhphu.vn/hinh-anh-dai-le-phat-dan-2024-tai-cac-nuoc-102240522144837818.htm",
-		sourceUrl: "https://baochinhphu.vn/hinh-anh-dai-le-phat-dan-2024-tai-cac-nuoc-102240522144837818.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Petertan",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Dai_le_vesak_sa_dec.JPG"
 	},
 	"youth-union-founding": {
-		src: "/event/youth-union-founding.webp",
-		alt: {
-			vi: "Lễ kỷ niệm ngày thành lập Đoàn và Lễ hội Thanh niên tại TPHCM",
-			en: "Youth Union anniversary celebration and Youth Festival in Ho Chi Minh City",
+		"src": "/event/youth-union-founding-c34aa5340a.webp",
+		"alt": {
+			"vi": "Cờ Đoàn Thanh niên Cộng sản Hồ Chí Minh",
+			"en": "The flag of the Ho Chi Minh Communist Youth Union"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://tphcm.chinhphu.vn/ky-niem-93-nam-thanh-lap-doan-va-khai-mac-le-hoi-thanh-nien-2024-101240322222234888.htm",
-		sourceUrl:
-			"https://tphcm.chinhphu.vn/ky-niem-93-nam-thanh-lap-doan-va-khai-mac-le-hoi-thanh-nien-2024-101240322222234888.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Own work , based on artwork of Huỳnh Văn Thuận",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_HCM_Communist_Youth_Union.svg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_HCM_Communist_Youth_Union.svg"
 	},
 	"reunification-day": {
-		src: "/event/reunification-day.webp",
-		alt: {
-			vi: "Người dân đón lễ kỷ niệm ngày thống nhất đất nước tại TPHCM",
-			en: "People celebrating Reunification Day in Ho Chi Minh City",
+		"src": "/event/reunification-day-29603846b2.webp",
+		"alt": {
+			"vi": "Băng rôn kỷ niệm ngày 30/4 tại Hà Nội",
+			"en": "A Reunification Day banner in Hanoi"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://media.chinhphu.vn/nguoi-dan-hao-huc-cho-don-le-dieu-binh-dieu-hanh-ngay-30-4-102250429232242773.htm",
-		sourceUrl:
-			"https://media.chinhphu.vn/nguoi-dan-hao-huc-cho-don-le-dieu-binh-dieu-hanh-ngay-30-4-102250429232242773.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Isderion",
+		"license": "CC BY-SA 3.0 de",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Reunification_day_banner.jpg"
 	},
 	"war-invalids-and-martyrs": {
-		src: "/event/war-invalids-and-martyrs.webp",
-		alt: {
-			vi: "Đoàn viên tri ân các anh hùng liệt sĩ dịp 27 tháng 7",
-			en: "Youth paying tribute to fallen heroes for War Invalids and Martyrs Day",
+		"src": "/event/war-invalids-and-martyrs-a0fc3d8cf8.webp",
+		"alt": {
+			"vi": "Nghĩa trang liệt sĩ Trường Sơn, nơi tưởng niệm các liệt sĩ",
+			"en": "Truong Son National Cemetery commemorating fallen soldiers"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://vpcp.chinhphu.vn/thap-lua-tri-an-tuoi-tre-chinh-phu-viet-tiep-dao-ly-uong-nuoc-nho-nguon-115260727123000956.htm",
-		sourceUrl:
-			"https://vpcp.chinhphu.vn/thap-lua-tri-an-tuoi-tre-chinh-phu-viet-tiep-dao-ly-uong-nuoc-nho-nguon-115260727123000956.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Liftold ( thảo luận )",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Ngh%C4%A9a_trang_li%E1%BB%87t_s%C4%A9_Tr%C6%B0%E1%BB%9Dng_S%C6%A1n.JPG"
 	},
 	"national-day": {
-		src: "/event/national-day.webp",
-		alt: {
-			vi: "Lực lượng tham gia diễu binh chào mừng Quốc khánh Việt Nam",
-			en: "Participants in the parade commemorating Vietnam’s National Day",
+		"src": "/event/national-day-c94c7d003b.webp",
+		"alt": {
+			"vi": "Ảnh tư liệu Quảng trường Ba Đình ngày 2/9/1945",
+			"en": "An archival photograph of Ba Dinh Square on September 2, 1945"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl: "https://xaydungchinhsach.chinhphu.vn/so-duyet-dieu-binh-dieu-hanh-a80-119250827102520534.htm",
-		sourceUrl: "https://xaydungchinhsach.chinhphu.vn/so-duyet-dieu-binh-dieu-hanh-a80-119250827102520534.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Unknown author Unknown author",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Ba_Dinh_Square_September_2nd,_1945.jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Ba_Dinh_Square_September_2nd,_1945.jpg"
 	},
 	"family-day": {
-		src: "/event/family-day.webp",
-		alt: {
-			vi: "Gia đình tham gia hoạt động văn hóa nhân Ngày Gia đình Việt Nam",
-			en: "Families taking part in Vietnamese Family Day cultural activities",
+		"src": "/event/family-day-97caf1b2c5.webp",
+		"alt": {
+			"vi": "Mẹ và con gái nắm tay trong ngày Tết ở miền Nam, minh họa tình cảm gia đình",
+			"en": "A mother and daughter holding hands during Tet in southern Vietnam, illustrating family bonds"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://thanglong.chinhphu.vn/da-dang-hoat-dong-ngay-hoi-gia-dinh-tai-lang-van-hoa-du-lich-cac-dan-toc-viet-nam-10326052913145022.htm",
-		sourceUrl:
-			"https://thanglong.chinhphu.vn/da-dang-hoat-dong-ngay-hoi-gia-dinh-tai-lang-van-hoa-du-lich-cac-dan-toc-viet-nam-10326052913145022.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Joyne Pham",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:M%E1%BB%99t_h%C3%ACnh_%E1%BA%A3nh_trong_ng%C3%A0y_t%E1%BA%BFt_mi%E1%BB%81n_Nam_Vi%E1%BB%87t_Nam.jpg"
 	},
 	"childrens-day": {
-		src: "/event/childrens-day.webp",
-		alt: {
-			vi: "Trẻ em tham gia hoạt động trải nghiệm nhân Quốc tế Thiếu nhi",
-			en: "Children taking part in International Children’s Day activities",
+		"src": "/event/childrens-day-3d924af1a2.webp",
+		"alt": {
+			"vi": "Trẻ em chơi bóng ở Long Phú, Sóc Trăng, minh họa quyền vui chơi của trẻ em",
+			"en": "Children playing football in Long Phu, Soc Trang, illustrating children’s right to play"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://thanglong.chinhphu.vn/mot-ngay-rong-choi-gan-ket-gia-dinh-nhan-dip-quoc-te-thieu-nhi-1-6-103260527101153035.htm",
-		sourceUrl:
-			"https://thanglong.chinhphu.vn/mot-ngay-rong-choi-gan-ket-gia-dinh-nhan-dip-quoc-te-thieu-nhi-1-6-103260527101153035.htm",
+		"width": 960,
+		"height": 540,
+		"author": "vi:User:NDS",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Tr%E1%BA%BB_em_ch%C6%A1i_b%C3%B3ng_%E1%BB%9F_Long_Ph%C3%BA,_S%C3%B3c_Tr%C4%83ng.jpg"
 	},
 	"han-thuc": {
-		src: "/event/han-thuc.webp",
-		alt: {
-			vi: "Cô giáo và trẻ em làm bánh trôi trong Tết Hàn thực",
-			en: "Teachers and children making rice dumplings for Han Thuc Festival",
+		"src": "/event/han-thuc-87e500e468.webp",
+		"alt": {
+			"vi": "Bát bánh chay, món ăn truyền thống dịp Tết Hàn thực",
+			"en": "A bowl of bánh chay, a traditional food for the Han Thuc Festival"
 		},
-		width: 960,
-		height: 540,
-		author: "Trường Mầm non Nguyên Lý",
-		license: "Copyright — see original source",
-		licenseUrl: "https://mnnguyenly.ninhbinh.edu.vn/hoat-dong-trai-nghiem-tet-han-thuc/",
-		sourceUrl: "https://mnnguyenly.ninhbinh.edu.vn/hoat-dong-trai-nghiem-tet-han-thuc/",
+		"width": 960,
+		"height": 540,
+		"author": "Conbo at vi.wikipedia",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Banhchay.JPG",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Banhchay.JPG"
 	},
 	"army-and-national-defense-day": {
-		src: "/event/army-and-national-defense-day.webp",
-		alt: {
-			vi: "Đại biểu dự lễ kỷ niệm ngày thành lập Quân đội nhân dân Việt Nam",
-			en: "Delegates at the Vietnamese People’s Army anniversary ceremony",
+		"src": "/event/army-and-national-defense-day-33805a4b3c.webp",
+		"alt": {
+			"vi": "Quân kỳ Quyết thắng của Quân đội nhân dân Việt Nam",
+			"en": "The military flag of the Vietnam People’s Army"
 		},
-		width: 960,
-		height: 540,
-		author: "Báo Nhân Dân",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://nhandan.vn/anh-le-ky-niem-80-nam-ngay-thanh-lap-quan-doi-nhan-dan-viet-nam-va-35-nam-ngay-hoi-quoc-phong-toan-dan-post851611.html",
-		sourceUrl:
-			"https://nhandan.vn/anh-le-ky-niem-80-nam-ngay-thanh-lap-quan-doi-nhan-dan-viet-nam-va-35-nam-ngay-hoi-quoc-phong-toan-dan-post851611.html",
+		"width": 960,
+		"height": 540,
+		"author": "Lưu Ly",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Army_of_Vietnam.svg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Army_of_Vietnam.svg"
 	},
 	"teachers-day": {
-		src: "/event/teachers-day.webp",
-		alt: {
-			vi: "Chương trình tri ân nhà giáo nhân Ngày Nhà giáo Việt Nam",
-			en: "A ceremony honoring teachers on Vietnamese Teachers’ Day",
+		"src": "/event/teachers-day-c24c5c2937.webp",
+		"alt": {
+			"vi": "Lớp học tại trường Giồng Ông Tố, minh họa Ngày Nhà giáo Việt Nam",
+			"en": "A classroom at Giong Ong To school, illustrating Vietnamese Teachers’ Day"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://tranhongha.chinhphu.vn/pho-thu-tuong-tran-hong-ha-phat-bieu-tai-chuong-trinh-thay-loi-tri-an-nhan-ngay-nha-giao-viet-nam-120231120151559412.htm",
-		sourceUrl:
-			"https://tranhongha.chinhphu.vn/pho-thu-tuong-tran-hong-ha-phat-bieu-tai-chuong-trinh-thay-loi-tri-an-nhan-ngay-nha-giao-viet-nam-120231120151559412.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Phat14082005",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Classroom_in_Vietnam.jpg"
 	},
 	"vu-lan": {
-		src: "/event/vu-lan.webp",
-		alt: {
-			vi: "Phật tử tham dự nghi thức bông hồng cài áo trong lễ Vu Lan",
-			en: "Buddhists attending the rose-pinning ceremony during Vu Lan",
+		"src": "/event/vu-lan-707182706c.webp",
+		"alt": {
+			"vi": "Cổng chùa treo băng rôn Vu Lan Thắng Hội năm 2015 tại Hội An",
+			"en": "A temple gate with a Vu Lan festival banner in Hoi An in 2015"
 		},
-		width: 960,
-		height: 540,
-		author: "Hồng Quang / Tuổi Trẻ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://tuoitre.vn/bong-hong-cai-ao-va-nhung-giot-nuoc-mat-roi-tai-le-vu-lan-thang-7-20240817071839284.htm",
-		sourceUrl:
-			"https://tuoitre.vn/bong-hong-cai-ao-va-nhung-giot-nuoc-mat-roi-tai-le-vu-lan-thang-7-20240817071839284.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Vuong Tri Binh",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Vu_Lan_Thang_Hoi_in_2015.jpg"
 	},
 	"august-revolution": {
-		src: "/event/august-revolution.webp",
-		alt: {
-			vi: "Người tham dự chương trình kỷ niệm Cách mạng tháng Tám tại Hà Nội",
-			en: "People attending the August Revolution commemoration in Hanoi",
+		"src": "/event/august-revolution-d847914740.webp",
+		"alt": {
+			"vi": "Ảnh tư liệu Tổng khởi nghĩa tại Bắc Bộ phủ, Hà Nội ngày 19/8/1945",
+			"en": "An archival photograph of the uprising at Bac Bo Palace, Hanoi on August 19, 1945"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://thanglong.chinhphu.vn/album/thu-tuong-chinh-phu-pham-minh-chinh-du-chuong-trinh-nghe-thuat-dac-biet-ha-noi-tu-mua-thu-lich-su-nam-1945-501.htm",
-		sourceUrl:
-			"https://thanglong.chinhphu.vn/album/thu-tuong-chinh-phu-pham-minh-chinh-du-chuong-trinh-nghe-thuat-dac-biet-ha-noi-tu-mua-thu-lich-su-nam-1945-501.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Vũ Năng An",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:C%C3%A1ch_m%E1%BA%A1ng_th%C3%A1ng_8_b.jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%A1ch_m%E1%BA%A1ng_th%C3%A1ng_8_b.jpg"
 	},
 	"doctors-day": {
-		src: "/event/doctors-day.webp",
-		alt: {
-			vi: "Hoạt động chúc mừng các y bác sĩ nhân Ngày Thầy thuốc Việt Nam",
-			en: "A celebration honoring doctors on Vietnamese Doctors’ Day",
+		"src": "/event/doctors-day-0d3755f06f.webp",
+		"alt": {
+			"vi": "Ống nghe y khoa, minh họa Ngày Thầy thuốc Việt Nam",
+			"en": "A medical stethoscope illustrating Vietnamese Doctors’ Day"
 		},
-		width: 960,
-		height: 540,
-		author: "VGP/GO",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://vpcp.chinhphu.vn/doi-ngu-y-bac-si-luon-phat-huy-pham-chat-luong-y-nhu-tu-mau-115250227125956658.htm",
-		sourceUrl:
-			"https://vpcp.chinhphu.vn/doi-ngu-y-bac-si-luon-phat-huy-pham-chat-luong-y-nhu-tu-mau-115250227125956658.htm",
+		"width": 960,
+		"height": 540,
+		"author": "this version: Sonarpulse . origenal: Huji",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png"
 	},
 	"nguyen-tieu": {
-		src: "/event/nguyen-tieu.webp",
-		alt: {
-			vi: "Biểu diễn trong Đêm hội Nguyên tiêu tại TPHCM",
-			en: "A performance at the Nguyen Tieu Festival in Ho Chi Minh City",
+		"src": "/event/nguyen-tieu-23a8257658.webp",
+		"alt": {
+			"vi": "Phố Chợ Lớn trong dịp Tết Nguyên tiêu năm 2011",
+			"en": "Cholon streets during the Nguyen Tieu Festival in 2011"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl: "https://tphcm.chinhphu.vn/khai-mac-dem-hoi-nguyen-tieu-2022-101220215221139183.htm",
-		sourceUrl: "https://tphcm.chinhphu.vn/khai-mac-dem-hoi-nguyen-tieu-2022-101220215221139183.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Tri Nguyen from San Jose, United States",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Tet_Nguyen_Tieu_in_Cholon_(5453242991).jpg"
 	},
 	"mid-autumn": {
-		src: "/event/mid-autumn.webp",
-		alt: {
-			vi: "Trẻ em vui Tết Trung thu tại Hoàng thành Thăng Long",
-			en: "Children celebrating Mid-Autumn Festival at Thang Long Imperial Citadel",
+		"src": "/event/mid-autumn-b9aba1dc40.webp",
+		"alt": {
+			"vi": "Đèn ông sao làm cho trẻ em đón Tết Trung thu tại Kon Tum",
+			"en": "Star-shaped lanterns made for children celebrating Mid-Autumn Festival in Kon Tum"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://thanglong.chinhphu.vn/khai-mac-vui-tet-trung-thu-tai-hoang-thanh-thang-long-10327420.htm",
-		sourceUrl:
-			"https://thanglong.chinhphu.vn/khai-mac-vui-tet-trung-thu-tai-hoang-thanh-thang-long-10327420.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Violetbonmua",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Star-shaped_lanterns.jpg"
 	},
 	"kitchen-gods": {
-		src: "/event/kitchen-gods.webp",
-		alt: {
-			vi: "Người dân thả cá chép tiễn ông Công ông Táo",
-			en: "People releasing carp for Kitchen Gods Day",
+		"src": "/event/kitchen-gods-4e31b60752.webp",
+		"alt": {
+			"vi": "Tranh Đông Hồ Ông Táo, minh họa lễ tiễn ông Công ông Táo",
+			"en": "A Dong Ho folk painting of the Kitchen Gods"
 		},
-		width: 960,
-		height: 540,
-		author: "Cổng Thông tin điện tử Chính phủ",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://thanglong.chinhphu.vn/nguoi-dan-tha-ca-chep-tien-ong-cong-ong-tao-ve-troi-10324020215311006.htm",
-		sourceUrl:
-			"https://thanglong.chinhphu.vn/nguoi-dan-tha-ca-chep-tien-ong-cong-ong-tao-ve-troi-10324020215311006.htm",
+		"width": 960,
+		"height": 540,
+		"author": "Vietnamese artist",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Tranh_%C4%90%C3%B4ng_H%E1%BB%93_%C3%94ng_T%C3%A1o.jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Tranh_%C4%90%C3%B4ng_H%E1%BB%93_%C3%94ng_T%C3%A1o.jpg"
 	},
 	"doan-ngo": {
-		src: "/event/doan-ngo.webp",
-		alt: {
-			vi: "Người dân chuẩn bị thực phẩm truyền thống trong Tết Đoan Ngọ",
-			en: "People preparing traditional foods for Doan Ngo Festival",
+		"src": "/event/doan-ngo-1238a694de.webp",
+		"alt": {
+			"vi": "Bánh tro chấm mật mía, món ăn truyền thống dịp Tết Đoan Ngọ",
+			"en": "Bánh tro with sugarcane syrup, a traditional food for the Doan Ngo Festival"
 		},
-		width: 960,
-		height: 540,
-		author: "Báo Nhân Dân",
-		license: "Copyright — see original source",
-		licenseUrl: "https://nhandan.vn/anh-tet-doan-ngo-cua-nguoi-ha-noi-post758778.html",
-		sourceUrl: "https://nhandan.vn/anh-tet-doan-ngo-cua-nguoi-ha-noi-post758778.html",
+		"width": 960,
+		"height": 540,
+		"author": "Viethavvh ( thảo luận )",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_tro_m%E1%BA%ADt_m%C3%ADa.jpg"
 	},
 	"dien-bien-phu-victory": {
-		src: "/event/dien-bien-phu-victory.webp",
-		alt: {
-			vi: "Bộ đội tiến qua cầu Mường Thanh trong chiến dịch Điện Biên Phủ",
-			en: "Vietnamese troops crossing Muong Thanh Bridge in the Dien Bien Phu campaign",
+		"src": "/event/dien-bien-phu-victory-134846094c.webp",
+		"alt": {
+			"vi": "Tượng đài Chiến thắng Điện Biên Phủ",
+			"en": "The Dien Bien Phu Victory Monument"
 		},
-		width: 960,
-		height: 540,
-		author: "Adam Jones from Kelowna, BC, Canada",
-		license: "CC BY-SA 2.0",
-		licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-		sourceUrl:
-			"https://commons.wikimedia.org/wiki/File:Contemporary_Photo_of_Vietnminh_Storming_across_Muong_Thanh_Bridge_(1954)_-_Dien_Bien_Phu_Victory_Museum_-_Dien_Bien_Phu_-_Vietnam_(48159225792).jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Pilip from Hanoi, Vietnam",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Dien_Bien_Phu,_statue.jpg"
 	},
 	"ho-chi-minh-birthday": {
-		src: "/event/ho-chi-minh-birthday.webp",
-		alt: {
-			vi: "Chủ tịch Hồ Chí Minh gặp gỡ thiếu nhi",
-			en: "President Ho Chi Minh meeting children",
+		"src": "/event/ho-chi-minh-birthday-4498951273.webp",
+		"alt": {
+			"vi": "Chân dung Chủ tịch Hồ Chí Minh năm 1946",
+			"en": "A portrait of President Ho Chi Minh in 1946"
 		},
-		width: 960,
-		height: 540,
-		author: "Musée Annam",
-		license: "Public domain",
-		licenseUrl: "https://commons.wikimedia.org/wiki/File:Ho-chi-Minh_with_children_(7).jpg",
-		sourceUrl: "https://commons.wikimedia.org/wiki/File:Ho-chi-Minh_with_children_(7).jpg",
+		"width": 960,
+		"height": 540,
+		"author": "Unknown author Unknown author",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_-_1946_Portrait_(cropped).jpg",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_-_1946_Portrait_(cropped).jpg"
 	},
 	"hung-kings": {
-		src: "/event/hung-kings.webp",
-		alt: {
-			vi: "Người tham gia rước kiệu trong lễ hội Đền Hùng",
-			en: "Participants carrying palanquins at the Hung Kings Temple Festival",
+		"src": "/event/hung-kings-31cad912b0.webp",
+		"alt": {
+			"vi": "Lăng vua Hùng tại khu di tích Đền Hùng, Phú Thọ",
+			"en": "The Hung King Mausoleum at the Hung Temple complex in Phu Tho"
 		},
-		width: 960,
-		height: 540,
-		author: "PetroTimes",
-		license: "Copyright — see original source",
-		licenseUrl: "https://petrotimes.vn/doc-dao-le-ruoc-kieu-ve-den-hung-2024-709438.html",
-		sourceUrl: "https://petrotimes.vn/doc-dao-le-ruoc-kieu-ve-den-hung-2024-709438.html",
+		"width": 960,
+		"height": 540,
+		"author": "Viethavvh at vi.wikipedia",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Hung_King.JPG",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Hung_King.JPG"
 	},
 	"lunar-new-years-eve": {
-		src: "/event/lunar-new-years-eve.webp",
-		alt: {
-			vi: "Người dân đón giao thừa Tết Nguyên đán bên hồ Hoàn Kiếm",
-			en: "People welcoming Lunar New Year’s Eve at Hoan Kiem Lake",
+		"src": "/event/lunar-new-years-eve-bf1e0191b9.webp",
+		"alt": {
+			"vi": "Mâm ngũ quả ngày Tết, minh họa lễ cúng giao thừa",
+			"en": "A Tet five-fruit tray illustrating Lunar New Year’s Eve offerings"
 		},
-		width: 960,
-		height: 540,
-		author: "Nguyễn Trường / Thanh Niên",
-		license: "Copyright — see original source",
-		licenseUrl:
-			"https://thanhnien.vn/nguoi-ha-noi-du-xuan-ngam-phao-hoa-giao-thua-trong-troi-lanh-10-do-c-185250129005326195.htm",
-		sourceUrl:
-			"https://thanhnien.vn/nguoi-ha-noi-du-xuan-ngam-phao-hoa-giao-thua-trong-troi-lanh-10-do-c-185250129005326195.htm",
-	},
+		"width": 960,
+		"height": 540,
+		"author": "",
+		"license": "Public domain",
+		"licenseUrl": "https://commons.wikimedia.org/wiki/File:M%C4%83m_ng%C5%A9_qu%E1%BA%A3_T%E1%BA%BFt.png",
+		"sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C4%83m_ng%C5%A9_qu%E1%BA%A3_T%E1%BA%BFt.png"
+	}
 } satisfies Record<string, CalendarEventImage>;

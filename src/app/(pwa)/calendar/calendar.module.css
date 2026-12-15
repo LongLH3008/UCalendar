@@ -38,7 +38,30 @@
 }
 
 .eventOverlay {
-	background: linear-gradient(to top, color-mix(in srgb, var(--gradient-base) 98%, transparent), color-mix(in srgb, var(--gradient-base) 88%, transparent) 55%, color-mix(in srgb, var(--gradient-end) 65%, transparent));
+	background: linear-gradient(to bottom, rgb(0 0 0 / 35%), rgb(0 0 0 / 45%) 45%, rgb(0 0 0 / 68%));
+	pointer-events: none;
+}
+
+.movingGradient {
+	position: absolute;
+	inset: -22%;
+	pointer-events: none;
+	background-image: var(--calendar-gradient);
+	animation: gradientDrift 8s ease-in-out infinite;
+}
+
+.movingEventOverlay {
+	opacity: 0.9;
+}
+
+@keyframes gradientDrift {
+	0%, 100% { transform: translate(-7%, -4%) scale(1.02) rotate(-8deg); }
+	35% { transform: translate(8%, -5%) scale(1.15) rotate(9deg); }
+	70% { transform: translate(-4%, 8%) scale(1.06) rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.movingGradient { animation: none; }
 }
 
 .month {
@@ -60,6 +83,7 @@
 }
 
 .dayDetail {
+	background: #000;
 	margin: 0;
 	height: min(400px, 75dvh);
 	min-height: 300px;
@@ -67,12 +91,8 @@
 	border-radius: inherit;
 }
 
-.dayDetail .eventOverlay {
-	background: var(--calendar-gradient);
-	opacity: 0.45;
-}
-
 .dayDetail .todayContent {
+	color: #fff;
 	text-shadow: 0 1px 6px rgb(0 0 0 / 65%);
 }
 

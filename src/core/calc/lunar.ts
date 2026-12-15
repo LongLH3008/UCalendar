@@ -1,4 +1,4 @@
-import { Temporal } from "@js-temporal/polyfill";
+import { assertSolarDate } from "./solar";
 
 export type LunarDate = {
 	day: number;
@@ -76,7 +76,7 @@ function leapOffset(start: number) {
 
 export function solarToLunar(year: number, month: number, day: number): LunarDate {
 	// Reject invalid dates instead of silently clamping them.
-	Temporal.PlainDate.from({ year, month, day }, { overflow: "reject" });
+	assertSolarDate(year, month, day);
 	const dayNumber = julianDay(year, month, day);
 	let k = Math.floor((dayNumber - EPOCH) / SYNODIC_MONTH);
 	let start = newMoonDay(k);

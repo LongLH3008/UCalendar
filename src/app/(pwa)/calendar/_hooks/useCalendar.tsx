@@ -1,7 +1,7 @@
 "use client";
 
 import { DATE_OF_WEEK, generateMonthCalendar } from "@/core/calc/generate";
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import type { SwipeDirection } from "./useCalendarSwipe";
 
 const useLogicCalendar = () => {
@@ -33,7 +33,10 @@ const useLogicCalendar = () => {
 		});
 	};
 
-	const calendarWeeks = generateMonthCalendar(currentTime.year, currentTime.month);
+	const calendarWeeks = useMemo(
+		() => generateMonthCalendar(currentTime.year, currentTime.month),
+		[currentTime.year, currentTime.month],
+	);
 	const changeYear = (year: number) => {
 		if (!Number.isInteger(year) || year < 1900 || year > 2199) return;
 		setCurrentTime((previous) => ({ ...previous, year }));

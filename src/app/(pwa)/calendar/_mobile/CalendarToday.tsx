@@ -1,7 +1,7 @@
 "use client";
 
 import { solarToLunar } from "@/core/calc/lunar";
-import { eventsForDate } from "@/core/calendar-events/resolve-events";
+import { eventsForSolarDate } from "@/core/calendar-events/resolve-events";
 import { Moon } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useCalendar } from "../_hooks/useCalendar";
@@ -16,14 +16,15 @@ export default function CalendarToday({ dateString, dialog = false }: { dateStri
 	const displayedDate = dateString ?? todayDateString;
 	const [year, month, day] = displayedDate.split("-").map(Number);
 	const lunar = solarToLunar(year, month, day);
-	const events = eventsForDate(displayedDate);
+	const events = eventsForSolarDate(year, month, day, lunar);
 	const date = new Date(`${displayedDate}T00:00:00Z`);
 	return (
 		<section
 			aria-label={dialog ? (vi ? "Thông tin ngày" : "Day details") : vi ? "Thông tin hôm nay" : "Today"}
-			style={{ backgroundImage: "var(--calendar-gradient)" }}
-			className={`${styles.today} ${gradient} ${dialog ? styles.dayDetail : ""}`}
+			style={dialog ? undefined : { backgroundImage: "var(--calendar-gradient)" }}
+			className={`${styles.today} ${dialog ? styles.dayDetail : gradient}`}
 		>
+			{!dialog && !events[0] && <div aria-hidden='true' className={styles.movingGradient} />}
 			{events[0] && (
 				<>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
@@ -32,7 +33,7 @@ export default function CalendarToday({ dateString, dialog = false }: { dateStri
 						alt=''
 						className='absolute inset-0 size-full object-cover'
 					/>
-					<div className={`${styles.eventOverlay} absolute inset-0`} />
+					<div aria-hidden='true' className={dialog ? `${styles.eventOverlay} absolute inset-0` : `${styles.movingGradient} ${styles.movingEventOverlay}`} />
 				</>
 			)}
 			<div className={`${styles.todayContent} text-gradient-foreground`}>

@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import test from "node:test";
-import ts from "typescript";
+import { buildSync } from "esbuild";
 
 const require = createRequire(import.meta.url);
-const source = readFileSync(new URL("../src/core/calc/lunar.ts", import.meta.url), "utf8");
-const compiled = ts.transpileModule(source, {
-	compilerOptions: { module: ts.ModuleKind.CommonJS },
-}).outputText;
+const compiled = buildSync({
+	entryPoints: [fileURLToPath(new URL("../src/core/calc/lunar.ts", import.meta.url))],
+	bundle: true, platform: "node", format: "cjs", write: false,
+}).outputFiles[0].text;
 const lunarModule = { exports: {} };
 new Function("require", "module", "exports", compiled)(require, lunarModule, lunarModule.exports);
 const { solarToLunar } = lunarModule.exports;
