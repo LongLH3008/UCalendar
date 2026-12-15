@@ -85,6 +85,11 @@
 	align-self: start;
 }
 
+.todayContent,
+.dayCell > span {
+	z-index: 2;
+}
+
 .todayContent { position: relative; display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
 .todayHero { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .todayContent > p:first-child { font-size: 14px; line-height: 20px; }
