@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "@/core/lib/utils";
+import { MoonStar, Star } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useCalendar } from "../_hooks/useCalendar";
 import useCalendarGradient from "../_hooks/useCalendarGradient";
@@ -36,47 +37,44 @@ export default function CalendarDayCell({
 			aria-current={isToday ? "date" : undefined}
 			className={cn(
 				styles.dayCell,
-				"relative flex flex-col items-center justify-center rounded-lg border border-primary/10 p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+				"relative flex flex-col items-center justify-center rounded-lg p-1",
 				!isToday && "cursor-pointer",
-				day.dateString === selectedDateString && "outline-2 outline-offset-2 outline-primary",
 				isToday
-					? "bg-primary text-gradient-foreground"
+					? "border-none text-gradient-foreground"
 					: day.isCurrentMonth
-						? "text-muted-foreground"
-						: "bg-background text-muted-foreground opacity-50",
+						? "text-muted-foreground bg-zinc-100 border-primary/10"
+						: "bg-background text-muted-foreground opacity-50 border border-primary/10",
 				day.isCurrentMonth ? "border-solid" : "border-dashed",
 				!isToday && day.isCurrentMonth && isWeekend && "bg-secondary/10",
 			)}
 		>
-			{(hasEvents || special) && (
+			{hasEvents && (
 				<span className='absolute right-[-7px] -top-1.5 flex'>
 					{day.events.some((event) => event.date.calendar === "solar") && (
-						<span aria-hidden='true' className='text-base leading-none'>
-							🎉
+						<span aria-hidden='true' className='text-secondary leading-none'>
+							<Star strokeWidth={1.5} size={18} />
 						</span>
 					)}
 					{day.events.some((event) => event.date.calendar !== "solar") && (
-						<span aria-hidden='true' className='text-base leading-none'>
-							🪷
-						</span>
-					)}
-					{special && !hasEvents && (
-						<span aria-hidden='true' className='text-base leading-none'>
-							{day.lunar.day === 1 ? "🌑" : "🌕"}
+						<span aria-hidden='true' className='text-secondary'>
+							<MoonStar strokeWidth={1.5} size={18} />
 						</span>
 					)}
 				</span>
 			)}
 			<span
 				className={cn(
-					"text-[clamp(1rem,calc(0.975rem+0.125vw),1.0625rem)] tabular-nums",
+					"relative text-[clamp(1rem,calc(0.975rem+0.125vw),1.0625rem)] tabular-nums",
 					isToday ? "font-bold" : "font-medium",
 				)}
 			>
 				{day.solar.day}
 			</span>
 			<span
-				className={cn("text-xs font-normal tabular-nums", special && !isToday && "text-secondary-text")}
+				className={cn(
+					"relative text-sm font-normal tabular-nums",
+					special && !isToday && "text-secondary-text",
+				)}
 			>
 				{day.lunar.day}
 				{special ? `/${day.lunar.month}` : ""}
