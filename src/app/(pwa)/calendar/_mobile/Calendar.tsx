@@ -12,7 +12,6 @@ import CalendarHeader from "./CalendarHeader";
 import CalendarWeekdays from "./CalendarWeekdays";
 import CalendarNavigation from "./CalendarNavigation";
 import CalendarToday from "./CalendarToday";
-import { eventsForDate } from "@/core/calendar-events/resolve-events";
 
 export default function Calendar({ settingsContent }: { settingsContent?: ReactNode }) {
 	const { changeMonth, currentTime, motion } = useCalendar();
@@ -21,7 +20,6 @@ export default function Calendar({ settingsContent }: { settingsContent?: ReactN
 	const trigger = useRef<HTMLButtonElement | null>(null);
 	const vi = useLocale() === "vi";
 	const selectDay = (dateString: string, button: HTMLButtonElement) => {
-		if (eventsForDate(dateString).length === 0) return;
 		trigger.current = button;
 		setDetailDate(dateString);
 	};

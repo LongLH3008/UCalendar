@@ -38,7 +38,7 @@
 }
 
 .eventOverlay {
-	background: linear-gradient(to bottom, rgb(0 0 0 / 35%), rgb(0 0 0 / 45%) 45%, rgb(0 0 0 / 68%));
+	background: linear-gradient(to bottom, rgb(0 0 0 / 8%) 15%, rgb(0 0 0 / 20%) 40%, rgb(0 0 0 / 72%) 75%, rgb(0 0 0 / 88%));
 	pointer-events: none;
 }
 
@@ -92,8 +92,50 @@
 }
 
 .dayDetail .todayContent {
+	align-items: flex-start;
+	justify-content: flex-end;
+	padding: 0;
+	gap: 0;
+	text-align: left;
 	color: #fff;
 	text-shadow: 0 1px 6px rgb(0 0 0 / 65%);
+}
+
+.dayDetail .todayHero {
+	align-items: flex-start;
+	gap: 4px;
+	margin: 24px 24px 16px;
+}
+
+.dayDetail .todayHero > p {
+	font-size: 18px;
+	line-height: 24px;
+}
+
+.dayDetail .todayNumber {
+	font-size: clamp(48px, 8dvh, 64px);
+}
+
+.dayDetail .todayLunar {
+	justify-content: flex-start;
+	border: 0;
+	padding-top: 0;
+}
+
+.dayDetail .dayDetailFooter {
+	width: 100%;
+	min-height: 100px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 10px;
+	padding: 16px 24px 24px;
+	border-top: 1px solid rgb(255 255 255 / 22%);
+}
+
+.dayDetailFooter > * {
+	margin-inline: 0;
 }
 
 .dayCell {
@@ -117,6 +159,44 @@
 .todayLunar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 15%, transparent); padding-top: 12px; font-size: 16px; }
 .todayEvents { font-size: 16px; line-height: 1.5; }
 .todayHero > .todayMonthYear { font-size: 13px; line-height: 18px; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.7; }
+
+.today:not(.dayDetail) .todayContent {
+	align-items: flex-start;
+	justify-content: flex-end;
+	gap: 0;
+	padding: 0;
+	text-align: left;
+}
+
+.today:not(.dayDetail) .todayContent > p:first-child {
+	margin: clamp(8px, 3cqh, 16px) 20px 0;
+}
+
+.today:not(.dayDetail) .todayHero {
+	align-items: flex-start;
+	gap: 2px;
+	margin: 8px 20px 12px;
+}
+
+.today:not(.dayDetail) .todayNumber {
+	font-size: clamp(40px, 18cqh, 80px);
+}
+
+.todayFooter {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 12px 20px 16px;
+	border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.todayFooter .todayLunar {
+	justify-content: flex-start;
+	border: 0;
+	padding: 0;
+}
 
 .dayCell > span:nth-last-child(2) { font-size: 16px; line-height: 18px; }
 .dayCell > span:last-child { font-size: 11px; line-height: 12px; }
@@ -147,6 +227,10 @@
 
 @container (max-height: 200px) {
 	.todayContent { gap: 2px; }
+	.today:not(.dayDetail) .todayContent > p:first-child { margin-top: 6px; }
+	.today:not(.dayDetail) .todayHero { margin-block: 4px 6px; }
+	.today:not(.dayDetail) .todayNumber { font-size: 32px; }
+	.todayFooter { padding-block: 6px 8px; gap: 4px; }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {

@@ -30,7 +30,6 @@ export default function CalendarDayCell({
 	return (
 		<button
 			type='button'
-			disabled={!hasEvents}
 			style={isToday ? { backgroundImage: "var(--calendar-gradient)" } : undefined}
 			onClick={(event) => onSelect(day.dateString, event.currentTarget)}
 			aria-label={[dateLabel, ...day.events.map((event) => event.name[locale])].join(": ")}
@@ -38,8 +37,7 @@ export default function CalendarDayCell({
 			className={cn(
 				styles.dayCell,
 				isToday && gradient,
-				"relative flex flex-col items-center justify-center rounded-lg p-1",
-				hasEvents && "cursor-pointer",
+				"relative flex cursor-pointer flex-col items-center justify-center rounded-lg p-1",
 				isToday
 					? "border-none text-gradient-foreground"
 					: day.isCurrentMonth
@@ -52,12 +50,12 @@ export default function CalendarDayCell({
 			{hasEvents && (
 				<span className='absolute right-[-7px] -top-1.5 flex'>
 					{day.events.some((event) => event.date.calendar === "solar") && (
-						<span aria-hidden='true' className='text-secondary leading-none'>
+						<span aria-hidden='true' className='text-primary leading-none'>
 							<Star strokeWidth={1.5} size={18} />
 						</span>
 					)}
 					{day.events.some((event) => event.date.calendar !== "solar") && (
-						<span aria-hidden='true' className='text-secondary'>
+						<span aria-hidden='true' className='text-primary'>
 							<MoonStar strokeWidth={1.5} size={18} />
 						</span>
 					)}
