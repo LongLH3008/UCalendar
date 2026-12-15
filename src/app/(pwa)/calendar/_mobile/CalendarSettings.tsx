@@ -52,7 +52,7 @@ export default function CalendarSettings({ children }: { children?: ReactNode })
 							type='button'
 							aria-pressed={vi === (locale === "vi")}
 							onClick={() => changeLocale(locale)}
-							className={`min-h-14 cursor-pointer rounded-full border px-4 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${vi === (locale === "vi") ? "border-primary bg-primary text-primary/80-foreground" : "border-border bg-surface/60 text-foreground hover:bg-surface"}`}
+							className={`min-h-14 cursor-pointer rounded-full border px-4 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${vi === (locale === "vi") ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface/60 text-foreground hover:bg-surface"}`}
 						>
 							{label}
 						</button>

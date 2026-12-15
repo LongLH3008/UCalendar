@@ -91,7 +91,7 @@ export default function CalendarHeader({ settingsContent }: { settingsContent?: 
 										changeYear(year);
 										setOpen(false);
 									}}
-									className={`min-h-11 cursor-pointer rounded-full border text-sm tabular-nums transition-colors ${year === currentTime.year ? "border-primary bg-primary text-primary/80-foreground" : "border-border hover:bg-surface"}`}
+									className={`min-h-11 cursor-pointer rounded-full border text-sm tabular-nums transition-colors ${year === currentTime.year ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-surface"}`}
 								>
 									{year}
 								</button>
