@@ -21,8 +21,8 @@ export default function CalendarToday({ dateString, dialog = false }: { dateStri
 	return (
 		<section
 			aria-label={dialog ? (vi ? "Thông tin ngày" : "Day details") : vi ? "Thông tin hôm nay" : "Today"}
-			style={{ backgroundImage: gradient }}
-			className={`${styles.today} ${dialog ? styles.dayDetail : ""}`}
+			style={{ backgroundImage: "var(--calendar-gradient)" }}
+			className={`${styles.today} ${gradient} ${dialog ? styles.dayDetail : ""}`}
 		>
 			{events[0] && (
 				<>

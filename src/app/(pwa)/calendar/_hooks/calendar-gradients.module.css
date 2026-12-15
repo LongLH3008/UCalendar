@@ -1,0 +1,61 @@
+/* Soft overlapping color fields. Each layout changes the placement and spread
+   of the pools, while inheriting the user's theme palette. */
+.cornerClouds,
+.diagonalPools,
+.centerBloom,
+.edgeGlow,
+.floatingIslands,
+.softValley {
+	--pool-primary: color-mix(in srgb, var(--gradient-base) 85%, #737373);
+	--pool-secondary: color-mix(in srgb, var(--gradient-end) 85%, #737373);
+	--pool-glow: color-mix(in srgb, var(--background) 28%, var(--pool-secondary));
+}
+
+.cornerClouds {
+	--calendar-gradient:
+		radial-gradient(ellipse 65% 85% at 0% 0%, var(--pool-glow), transparent 85%),
+		radial-gradient(ellipse 45% 80% at 26% 95%, var(--pool-primary) 5%, transparent 90%),
+		radial-gradient(ellipse 60% 75% at 100% 100%, var(--pool-glow), transparent 85%),
+		radial-gradient(ellipse 65% 75% at 95% 5%, var(--pool-primary), transparent 90%),
+		linear-gradient(120deg, var(--pool-secondary), var(--pool-primary));
+}
+
+.diagonalPools {
+	--calendar-gradient:
+		radial-gradient(ellipse 65% 95% at 10% 90%, var(--pool-secondary), transparent 85%),
+		radial-gradient(ellipse 55% 75% at 85% 10%, var(--pool-glow), transparent 90%),
+		radial-gradient(ellipse 40% 60% at 55% 55%, var(--pool-primary), transparent 95%),
+		linear-gradient(135deg, var(--pool-primary), var(--pool-secondary));
+}
+
+.centerBloom {
+	--calendar-gradient:
+		radial-gradient(ellipse 45% 65% at 55% 45%, var(--pool-glow), transparent 95%),
+		radial-gradient(ellipse 65% 80% at 5% 100%, var(--pool-secondary), transparent 90%),
+		radial-gradient(ellipse 50% 75% at 100% 0%, var(--pool-secondary), transparent 95%),
+		linear-gradient(var(--pool-primary), var(--pool-primary));
+}
+
+.edgeGlow {
+	--calendar-gradient:
+		radial-gradient(ellipse 80% 65% at 40% -15%, var(--pool-glow), transparent 95%),
+		radial-gradient(ellipse 55% 90% at 110% 80%, var(--pool-secondary), transparent 90%),
+		radial-gradient(ellipse 40% 65% at 10% 90%, var(--pool-secondary), transparent 95%),
+		linear-gradient(var(--pool-primary), var(--pool-primary));
+}
+
+.floatingIslands {
+	--calendar-gradient:
+		radial-gradient(ellipse 35% 55% at 20% 30%, var(--pool-glow), transparent 100%),
+		radial-gradient(ellipse 40% 60% at 80% 75%, var(--pool-secondary), transparent 100%),
+		radial-gradient(ellipse 30% 50% at 75% 5%, var(--pool-secondary), transparent 100%),
+		linear-gradient(150deg, var(--pool-primary), color-mix(in srgb, var(--pool-primary) 75%, var(--pool-secondary)));
+}
+
+.softValley {
+	--calendar-gradient:
+		radial-gradient(ellipse 50% 100% at -5% 50%, var(--pool-glow), transparent 95%),
+		radial-gradient(ellipse 55% 100% at 105% 60%, var(--pool-secondary), transparent 95%),
+		radial-gradient(ellipse 45% 70% at 50% 110%, var(--pool-primary), transparent 100%),
+		linear-gradient(180deg, var(--pool-secondary), var(--pool-primary));
+}

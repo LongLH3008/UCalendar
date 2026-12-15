@@ -67,6 +67,15 @@
 	border-radius: inherit;
 }
 
+.dayDetail .eventOverlay {
+	background: var(--calendar-gradient);
+	opacity: 0.45;
+}
+
+.dayDetail .todayContent {
+	text-shadow: 0 1px 6px rgb(0 0 0 / 65%);
+}
+
 .dayCell {
 	width: 100%;
 	height: auto;

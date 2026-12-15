@@ -14,7 +14,7 @@ export default function CalendarDayCell({
 	day: CalendarDay;
 	onSelect: (dateString: string, trigger: HTMLButtonElement) => void;
 }) {
-	const { todayDateString, selectedDateString } = useCalendar();
+	const { todayDateString } = useCalendar();
 	const gradient = useCalendarGradient();
 	const locale = useLocale() === "vi" ? "vi" : "en";
 	const isToday = day.dateString === todayDateString;
@@ -30,15 +30,16 @@ export default function CalendarDayCell({
 	return (
 		<button
 			type='button'
-			disabled={isToday}
-			style={isToday ? { backgroundImage: gradient } : undefined}
+			disabled={!hasEvents}
+			style={isToday ? { backgroundImage: "var(--calendar-gradient)" } : undefined}
 			onClick={(event) => onSelect(day.dateString, event.currentTarget)}
 			aria-label={[dateLabel, ...day.events.map((event) => event.name[locale])].join(": ")}
 			aria-current={isToday ? "date" : undefined}
 			className={cn(
 				styles.dayCell,
+				isToday && gradient,
 				"relative flex flex-col items-center justify-center rounded-lg p-1",
-				!isToday && "cursor-pointer",
+				hasEvents && "cursor-pointer",
 				isToday
 					? "border-none text-gradient-foreground"
 					: day.isCurrentMonth
